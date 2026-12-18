@@ -3,20 +3,16 @@
    ========================================================================== */
 
 :root {
-  --color-bg: #0b1120;
-  --color-bg-alt: #0e1528;
-  --color-surface: #141d33;
-  --color-surface-hover: #182341;
-  --color-border: rgba(148, 163, 184, 0.14);
-  --color-text: #e2e8f0;
-  --color-text-muted: #94a3b8;
-  --color-accent: #38bdf8;
-  --color-accent-alt: #818cf8;
-  --gradient-accent: linear-gradient(
-    135deg,
-    var(--color-accent),
-    var(--color-accent-alt)
-  );
+  --color-bg: #161412;
+  --color-bg-alt: #1a1715;
+  --color-surface: #211e1b;
+  --color-surface-hover: #282420;
+  --color-border: rgba(211, 201, 185, 0.14);
+  --color-text: #ece8e1;
+  --color-text-muted: #a69e92;
+  --color-accent: #d8c9ad;
+  --color-accent-alt: #b9a98b;
+  --gradient-accent: linear-gradient(135deg, #e9ddc6, #c3b193);
 
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     sans-serif;
@@ -26,7 +22,7 @@
   --radius-md: 14px;
   --radius-lg: 20px;
 
-  --shadow-card: 0 10px 30px -12px rgba(2, 6, 23, 0.6);
+  --shadow-card: 0 10px 30px -12px rgba(8, 7, 5, 0.6);
   --transition-base: 0.3s ease;
 
   --header-height: 72px;
@@ -94,7 +90,7 @@ ol {
 }
 
 ::selection {
-  background-color: rgba(56, 189, 248, 0.35);
+  background-color: rgba(216, 201, 173, 0.3);
 }
 
 /* ==========================================================================
@@ -167,22 +163,22 @@ ol {
 
 .button-primary {
   background: var(--gradient-accent);
-  color: #081018;
+  color: #1b1815;
 }
 
 .button-primary:hover {
-  color: #081018;
-  box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.55);
+  color: #1b1815;
+  box-shadow: 0 12px 28px -10px rgba(216, 201, 173, 0.35);
 }
 
 .button-outline {
-  border-color: rgba(56, 189, 248, 0.5);
+  border-color: rgba(216, 201, 173, 0.45);
   color: var(--color-accent);
   background: transparent;
 }
 
 .button-outline:hover {
-  background: rgba(56, 189, 248, 0.1);
+  background: rgba(216, 201, 173, 0.08);
   border-color: var(--color-accent);
   color: var(--color-accent);
 }
@@ -201,10 +197,10 @@ ol {
 
 .site-header.scrolled,
 .site-header:has(.nav-menu.open) {
-  background: rgba(11, 17, 32, 0.85);
+  background: rgba(22, 20, 18, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 10px 30px -18px rgba(2, 6, 23, 0.9);
+  box-shadow: 0 10px 30px -18px rgba(8, 7, 5, 0.9);
 }
 
 .site-nav {
@@ -263,7 +259,7 @@ ol {
 
 .lang-option.active {
   background: var(--gradient-accent);
-  color: #081018;
+  color: #1b1815;
 }
 
 .nav-link {
@@ -350,11 +346,31 @@ ol {
   overflow: hidden;
 }
 
+/* Faint blueprint grid, echoing the LinkedIn banner. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(236, 232, 225, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(236, 232, 225, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 42%,
+    #000,
+    transparent 82%
+  );
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000, transparent 82%);
+  pointer-events: none;
+}
+
 .hero-glow {
   position: absolute;
   border-radius: 50%;
   filter: blur(110px);
-  opacity: 0.35;
+  opacity: 0.16;
   pointer-events: none;
   animation: float 14s ease-in-out infinite alternate;
 }
@@ -377,6 +393,7 @@ ol {
 }
 
 .hero-inner {
+  position: relative;
   max-width: 1100px;
   width: 100%;
   display: grid;
@@ -516,7 +533,7 @@ ol {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 5px solid rgba(226, 232, 240, 0.08);
+  border: 5px solid rgba(236, 232, 225, 0.1);
   box-shadow: var(--shadow-card);
 }
 
@@ -524,7 +541,7 @@ ol {
   position: absolute;
   inset: -14px;
   border-radius: 50%;
-  border: 2px dashed rgba(56, 189, 248, 0.45);
+  border: 2px dashed rgba(216, 201, 173, 0.4);
   animation: spin 30s linear infinite;
 }
 
@@ -565,7 +582,7 @@ ol {
   background:
     radial-gradient(
       600px circle at 85% 10%,
-      rgba(129, 140, 248, 0.07),
+      rgba(185, 169, 139, 0.06),
       transparent 60%
     ),
     var(--color-bg-alt);
@@ -618,8 +635,8 @@ ol {
 .tag-list li {
   padding: 0.22rem 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(216, 201, 173, 0.28);
+  background: rgba(216, 201, 173, 0.07);
   color: var(--color-accent);
   font-size: 0.75rem;
   font-weight: 500;
@@ -670,7 +687,7 @@ ol {
   border-radius: 50%;
   background: var(--color-bg);
   border: 3px solid var(--color-accent);
-  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.14);
+  box-shadow: 0 0 0 5px rgba(216, 201, 173, 0.14);
 }
 
 .timeline-card {
@@ -685,7 +702,7 @@ ol {
 
 .timeline-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.4);
+  border-color: rgba(216, 201, 173, 0.4);
 }
 
 .timeline-header {
@@ -749,7 +766,7 @@ span.timeline-company {
 
 .skill-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(129, 140, 248, 0.45);
+  border-color: rgba(185, 169, 139, 0.45);
 }
 
 .skill-card h3 {
@@ -771,7 +788,7 @@ span.timeline-company {
   padding: 0.4rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--color-border);
-  background: rgba(148, 163, 184, 0.07);
+  background: rgba(211, 201, 185, 0.06);
   font-size: 0.85rem;
   font-weight: 500;
   transition: border-color var(--transition-base),
@@ -779,8 +796,8 @@ span.timeline-company {
 }
 
 .chip-list li:hover {
-  border-color: rgba(56, 189, 248, 0.5);
-  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(216, 201, 173, 0.45);
+  background: rgba(216, 201, 173, 0.08);
 }
 
 .chip-list img {
@@ -825,8 +842,8 @@ span.timeline-company {
 
 .project-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(56, 189, 248, 0.4);
-  box-shadow: 0 18px 40px -16px rgba(2, 6, 23, 0.8);
+  border-color: rgba(216, 201, 173, 0.4);
+  box-shadow: 0 18px 40px -16px rgba(8, 7, 5, 0.8);
 }
 
 .project-card:hover::before {
@@ -882,7 +899,7 @@ span.timeline-company {
 .education-list li {
   position: relative;
   padding: 0 0 1.6rem 1.4rem;
-  border-left: 2px solid rgba(56, 189, 248, 0.3);
+  border-left: 2px solid rgba(216, 201, 173, 0.28);
 }
 
 .education-list li:last-child {
@@ -1014,7 +1031,7 @@ textarea::placeholder {
 input:focus,
 textarea:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+  box-shadow: 0 0 0 3px rgba(216, 201, 173, 0.2);
 }
 
 .form-submit {
@@ -1027,11 +1044,11 @@ textarea:focus {
 }
 
 .form-status.success {
-  color: #4ade80;
+  color: #a9c89a;
 }
 
 .form-status.error {
-  color: #f87171;
+  color: #e0897b;
 }
 
 /* ==========================================================================
@@ -1132,7 +1149,7 @@ textarea:focus {
     align-items: stretch;
     gap: 0;
     padding: 0.5rem 1.5rem 1.5rem;
-    background: rgba(11, 17, 32, 0.97);
+    background: rgba(22, 20, 18, 0.97);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
